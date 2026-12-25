@@ -3,7 +3,7 @@ name: terraform-audit
 description: "Scans Terraform and OpenTofu modules for malicious code that runs at plan or apply: external and http data sources, local-exec provisioners, credential theft. Use before adding a third-party module, when the user asks if a module is safe to plan, or when reviewing a pull request that adds modules. Not a misconfiguration scanner; use Checkov or Trivy for that."
 license: MIT
 compatibility: Python 3.9+, standard library only. Network is needed to scan something that is not on disk.
-allowed-tools: Read Grep Glob Bash(python3 *terraform-audit/scripts/terraform_audit.py *)
+allowed-tools: Read Grep Glob Bash(python3 "${CLAUDE_SKILL_DIR}/scripts/terraform_audit.py" *)
 ---
 
 # Check Terraform modules before they run
@@ -34,6 +34,8 @@ python3 "${CLAUDE_SKILL_DIR}/scripts/terraform_audit.py" 'github.com/owner/terra
 `--json` gives machine-readable output, `--verbose` adds context that is not scored. Exit codes: `0` nothing HIGH or
 above, `2` HIGH or CRITICAL found, `1` an error, such as a target that could not be fetched. **`1` is
 not a pass**: say that the scan failed.
+Run the command on its own: a nonzero exit code is shown to you, and an added `; echo $?` only
+triggers a permission prompt.
 
 ## 2. Read and judge
 
@@ -52,5 +54,8 @@ Start with one verdict: **do not use**, **use with care** (name the risk), or **
 (name the exact version scanned). Give file and line for each finding that matters, and one line for
 false positives. Never write "safe": a static scan cannot prove it, and it does not see code fetched
 later or compiled binaries.
+
+If the scan did not run, was denied or failed, the verdict is **not checked**. Say why, give the user the
+command, and do not fill the gap with what you remember about the project.
 
 Scan before `terraform init` and `plan`, and pin the module version.
