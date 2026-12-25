@@ -30,7 +30,7 @@ def _bytes(p):
 
 
 # ---- per-repo configuration -------------------------------------------------
-ERROR_EXIT = (0, 2)   # exit codes allowed when a target cannot be parsed (scanner-specific)
+ERROR_EXIT = (1, 2)   # exit codes allowed when a target cannot be parsed (scanner-specific)
 MOD, TOOL = "terraform_audit", "terraform-audit"
 MAL = [os.path.join(HERE, "fixtures", "mal-localexec-curl-sh")]   # CRITICAL download_execute
 BENIGN = [os.path.join(HERE, "fixtures", "ok-module-pinned")]
